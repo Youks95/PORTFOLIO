@@ -90,13 +90,6 @@ header nav{display:flex;justify-content:space-between;align-items:center;padding
 .btn-cv{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 32px;font-size:1.25rem;font-weight:700;border-radius:12px;color:#fff;background:var(--primary);box-shadow:0 10px 15px -3px rgba(0,0,0,.2);transition:all .3s}
 .btn-cv:hover{background:var(--secondary);transform:scale(1.05)}
 .center{display:flex;justify-content:center;margin-top:8px}
-.interests{background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:16px;padding:32px;color:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
-.interests h3{margin:0 0 24px;text-align:center;font-size:1.5rem;font-weight:600}
-.int-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.int-item{background:rgba(255,255,255,.2);border-radius:12px;padding:16px;text-align:center;backdrop-filter:blur(4px);transition:background .2s}
-.int-item:hover{background:rgba(255,255,255,.4)}
-.int-item .icon{font-size:2rem;display:block;margin:0 auto 8px}
-.int-item p{margin:0;font-weight:600}
 .preview h3{font-size:1.25rem;font-weight:700;margin:0 0 16px;display:flex;align-items:center;gap:8px}
 .preview h3 .icon{color:var(--primary)}
 .pdf-frame{width:100%;height:600px;border-radius:8px;overflow:hidden;border:1px solid var(--gray-300);background:#fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
@@ -248,10 +241,6 @@ footer a{color:var(--primary);font-weight:600}
           </div>
         </div>
         <div class="stack gap-32">
-          <div class="interests">
-            <h3>Mes centres d'intérêt</h3>
-            <div class="int-grid" id="interests"></div>
-          </div>
           <div class="preview">
             <h3><span id="ic-eye-cv" style="display:flex"></span>Aperçu de mon Curriculum vitæ</h3>
             <div class="pdf-frame"><iframe src="CV_Younes_Fri.pdf#view=FitH" title="Aperçu du CV"></iframe></div>
@@ -562,7 +551,6 @@ const D = {
 /* ---------- Donnees ---------- */
 const PAGES = [['accueil','Accueil'],['e5','Epreuve E5'],['e6','Epreuve E6'],['entreprise','Entreprise'],['veille','Veille Technologique']];
 
-const INTERESTS = [['server','Réseaux'],['shield','Cybersécurité'],['layers','Virtualisation'],['zap','Gaming'],['monitor','Montage PC'],['target','Football']];
 
 /* Une carte E5 = un clic qui ouvre directement la documentation (PDF) */
 const PROJECTS = {
@@ -678,7 +666,6 @@ function render(){
   $('menu-button').innerHTML = ic('menu');
   $('nav-links').innerHTML = PAGES.map(([k,l])=>`<a href="#${k}" data-nav="${k}">${l}</a>`).join('');
   $('mobile-menu').innerHTML = PAGES.map(([k,l])=>`<a href="#${k}">${l}</a>`).join('');
-  $('interests').innerHTML = INTERESTS.map(([i,l])=>`<div class="int-item">${ic(i)}<p>${l}</p></div>`).join('');
   $('ic-book').innerHTML = ic('book','style="width:24px;height:24px;color:var(--secondary)"');
   $('ic-brief').innerHTML = ic('brief');
   ['ic-dl-cv','ic-dl-e5'].forEach(i=>$(i).innerHTML = ic('download'));
