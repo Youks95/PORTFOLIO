@@ -321,9 +321,6 @@ footer a{color:var(--primary);font-weight:600}
     <h2 class="h2-left" id="sec-pro">Réalisations en milieu professionnel</h2>
     <div class="cards" id="cards-pro"></div>
 
-    <h2 class="h2-left" id="sec-perso">Projets personnels</h2>
-    <div class="cards" id="cards-perso"></div>
-
     <div class="back"><a href="#accueil">Retour à l'accueil</a></div>
   </div>
 </main>
@@ -558,26 +555,8 @@ const D = {
     nodes:[{id:'win',x:30,y:40,w:270,h:80,t:'Windows Server',s:'version serveur OCS\nnon maintenue depuis 2014',tone:'red',dash:true},
            {id:'vm',x:470,y:40,w:300,h:80,t:'VM Debian',s:'OCS-NG 2.12.3\nMariaDB, Apache2',tone:'green'},
            {id:'parc',x:470,y:196,w:300,h:64,t:'Parc informatique',s:'Bernard Controls',tone:'blue'}],
-    edges:[{a:'win',b:'vm',label:'réorientation',arrow:true,dash:true,tone:'red'},{a:'parc',b:'vm',label:'inventaire',arrow:true,tone:'blue'}]},
-  support:{w:800,h:300,label:'Principaux types d\'interventions de support utilisateur',
-    nodes:[{id:'c',x:300,y:118,w:200,h:64,t:'Support utilisateur',s:'Bernard Controls',tone:'blue'},
-           {id:'a',x:30,y:20,w:190,h:56,t:'Teams',s:'historique, cache'},
-           {id:'b',x:30,y:122,w:190,h:56,t:'Dell Command Update',s:'erreur 1603'},
-           {id:'e',x:30,y:224,w:190,h:56,t:'Pilote Intel RST',s:'installation Windows'},
-           {id:'f',x:580,y:20,w:190,h:56,t:'Comptes AD',s:'mots de passe, FGPP'},
-           {id:'g',x:580,y:122,w:190,h:56,t:'Clés USB',s:'Windows 11'},
-           {id:'h',x:580,y:224,w:190,h:56,t:'Comptes locaux',s:'réinitialisation'}],
-    edges:['a','b','e','f','g','h'].map(x=>({a:'c',b:x,dash:true}))},
-  portfolio:{w:800,h:300,label:'Structure du portfolio : un fichier index.html publié sur GitHub Pages',
-    nodes:[{id:'gh',x:300,y:16,w:200,h:52,t:'GitHub Pages',s:'hébergement',tone:'gray'},
-           {id:'idx',x:290,y:116,w:220,h:62,t:'index.html',s:'HTML, CSS, JavaScript',tone:'blue'},
-           {id:'p1',x:20,y:228,w:136,h:52,t:'Accueil',tone:'green'},
-           {id:'p2',x:176,y:228,w:136,h:52,t:'Épreuve E5',s:'fiches projets',tone:'green'},
-           {id:'p3',x:332,y:228,w:136,h:52,t:'Épreuve E6',tone:'green'},
-           {id:'p4',x:488,y:228,w:136,h:52,t:'Entreprise',tone:'green'},
-           {id:'p5',x:644,y:228,w:136,h:52,t:'Veille',tone:'green'}],
-    edges:[{a:'gh',b:'idx',label:'publication',arrow:true},
-           ...['p1','p2','p3','p4','p5'].map(x=>({a:'idx',b:x,dash:true,tone:'green'}))]}
+    edges:[{a:'win',b:'vm',label:'réorientation',arrow:true,dash:true,tone:'red'},{a:'parc',b:'vm',label:'inventaire',arrow:true,tone:'blue'}]}
+
 };
 
 /* ---------- Donnees ---------- */
@@ -615,17 +594,7 @@ const PROJECTS = {
   ocsbc:{section:"pro", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
     summary:"Mise en place d'OCS Inventory NG sur une machine virtuelle Debian pour inventorier le parc de l'entreprise.",
     tags:["OCS Inventory NG", "Debian", "MariaDB", "Apache2"],
-    links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]},
-
-  support:{section:"pro", cat:"Support informatique", card:"Support utilisateur et maintenance du parc", status:"en cours",
-    summary:"Traitement des incidents du quotidien : applications, mises à jour, pilotes, comptes et postes de travail.",
-    tags:["Windows", "Active Directory", "Teams", "Dell"],
-    links:[]},
-
-  portfolio:{section:"perso", cat:"Développement web", card:"Conception du portfolio numérique",
-    summary:"Développement du site présentant mon parcours, hébergé sur GitHub Pages.",
-    tags:["HTML", "CSS", "JavaScript", "GitHub Pages"],
-    links:[["Visiter le site", "https://youks95.github.io/porfolio-2/"], ["Voir le dépôt GitHub", "https://github.com/Youks95/porfolio-2"]]}
+    links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]}
 };
 const ORDER = Object.keys(PROJECTS);
 
@@ -696,7 +665,7 @@ function render(){
   $('ic-brief').innerHTML = ic('brief');
   ['ic-dl-cv','ic-dl-e5'].forEach(i=>$(i).innerHTML = ic('download'));
   ['ic-eye-cv','ic-eye-e5'].forEach(i=>$(i).innerHTML = ic('eye'));
-  ['formation','pro','perso'].forEach(s=>$('cards-'+s).innerHTML = ORDER.filter(id=>PROJECTS[id].section===s).map(projectCard).join(''));
+  ['formation','pro'].forEach(s=>$('cards-'+s).innerHTML = ORDER.filter(id=>PROJECTS[id].section===s).map(projectCard).join(''));
   $('cards-e6').innerHTML = E6.map(c=>linkCard(c, `<div class="thumb diag">${diagram(D.ad)}</div>`)).join('');
   const veille = VEILLE_PLACEHOLDER.map(c=>linkCard(c, `<div class="thumb">${ic(c.icon)}<span>${esc(c.thumb)}</span></div>`)).join('');
   $('cards-veille1').innerHTML = veille; $('cards-veille2').innerHTML = veille;
