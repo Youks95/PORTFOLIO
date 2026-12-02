@@ -169,59 +169,12 @@ form input:focus,form textarea:focus{outline:2px solid var(--primary);border-col
 .back{text-align:center;margin:0 0 64px}
 .back a{color:var(--primary);font-weight:600}
 
-/* Page projet (theme sombre, comme les pages projet de la reference) */
-.pj{background:#0B1120;color:#E2E8F0}
-.pj-in{padding-top:28px;padding-bottom:64px}
-.pj-back{display:inline-flex;align-items:center;gap:8px;color:#94A3B8;font-weight:600;margin-bottom:20px}
-.pj-back:hover{color:#fff}
-.pj-hero{background:#fff;border-radius:12px;padding:20px;border:1px solid #2D3748;margin-bottom:30px}
-.pj-hero svg{display:block;width:100%;height:auto;max-height:400px}
-.pj-meta{display:flex;gap:10px;margin-bottom:15px;font-size:.9rem;font-weight:600;flex-wrap:wrap}
-.badge{padding:5px 12px;border-radius:6px;background:#1E293B;color:#3B82F6;display:inline-flex;align-items:center;gap:6px}
-.badge.date{color:#94A3B8}
-.pj h1{font-size:2.5rem;font-weight:700;margin:0 0 40px;color:#fff;line-height:1.15}
-.pj-grid{display:grid;grid-template-columns:2fr 1fr;gap:30px;margin-bottom:50px}
-.pj h2{font-size:1.25rem;margin:0 0 15px;color:#fff;border-bottom:2px solid #1E293B;padding-bottom:10px;display:inline-block}
-.pj-block{margin-bottom:40px}
-.pj-block p{color:#94A3B8;margin:0 0 16px;text-align:justify}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.feat{background:#0F1623;padding:15px;border-radius:8px;display:flex;align-items:center;gap:12px;border:1px solid #1E293B;transition:transform .2s,border-color .2s}
-.feat:hover{transform:translateY(-2px);border-color:#3B82F6}
-.feat .icon{color:#10B981;font-size:1.15rem}
-.feat span{font-size:.9rem;font-weight:500}
-.chal-list{display:flex;flex-direction:column;gap:15px}
-.chal{background:linear-gradient(90deg,rgba(30,41,59,.5),rgba(15,23,42,0));padding:15px;border-radius:8px;display:flex;align-items:center;gap:15px;border:1px solid #1E293B;border-left:4px solid #F59E0B}
-.chal .ico{color:#F59E0B;background:rgba(245,158,11,.1);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chal span{font-size:.92rem;color:#CBD5E1}
-.chal strong{color:#fff}
-.pj-side{display:flex;flex-direction:column;gap:20px}
-.side-card{background:#151E32;padding:20px;border-radius:12px;border:1px solid #2D3748}
-.side-card h2 .icon{color:#3B82F6;font-size:1rem;margin-right:6px}
-.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tech{background:#172554;color:#60A5FA;padding:5px 12px;border-radius:6px;font-size:.8rem;font-weight:600;border:1px solid #1E3A8A}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.lab{font-size:.85rem;color:#94A3B8}
-.val{font-weight:600;font-size:.95rem;color:#fff;text-align:right}
-.val.done{color:#10B981;background:rgba(16,185,129,.1);padding:2px 8px;border-radius:4px;font-size:.8rem}
-.val.prog{color:#F59E0B;background:rgba(245,158,11,.1);padding:2px 8px;border-radius:4px;font-size:.8rem}
-.side-card p{color:#94A3B8;font-size:.9rem;margin:0 0 10px}
-.cta{display:block;width:100%;background:#3B82F6;color:#fff;text-align:center;padding:12px;border-radius:8px;font-weight:600;margin-top:15px;transition:background .2s}
-.cta:hover{background:#2563EB}
-.cta.cta2{background:transparent;border:1px solid #3B82F6;color:#60A5FA;margin-top:10px}
-.cta.cta2:hover{background:rgba(59,130,246,.12)}
-.pj .other-h{font-size:1.5rem;border:0;border-left:4px solid var(--accent);padding:0 0 0 16px;margin:16px 0 24px;display:block}
-.other-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.other{display:block;background:#151E32;border-radius:12px;overflow:hidden;border:1px solid #374151;transition:transform .3s,border-color .3s}
-.other:hover{transform:translateY(-4px);border-color:var(--primary)}
-.other .othumb{height:160px;background:#fff;padding:10px}
-.other .othumb svg{width:100%;height:100%}
-.other .ob{padding:20px}
-.other h3{font-size:1.125rem;font-weight:700;color:#fff;margin:0 0 8px;transition:color .2s}
-.other:hover h3{color:#3B82F6}
-.other p{font-size:.875rem;color:#9CA3AF;margin:0 0 12px}
-.otags{display:flex;gap:8px;flex-wrap:wrap}
-.otags span{font-size:.75rem;background:#1F2937;color:#93C5FD;padding:4px 8px;border-radius:4px}
-@media(max-width:768px){.pj-grid,.feat-grid,.other-grid{grid-template-columns:1fr}.pj h1{font-size:1.9rem;margin-bottom:28px}.pj-hero{padding:10px}.pj-block p{text-align:left}}
+/* Carte cliquable : le premier lien couvre toute la carte */
+.card{position:relative}
+.card a.main::after{content:"";position:absolute;inset:0;z-index:1}
+.card .links a.sec{position:relative;z-index:2}
+.card:has(a.main){cursor:pointer}
+.card:hover a.main{text-decoration:underline}
 
 footer{background:var(--dark);color:#fff;padding:40px 0;text-align:center}
 footer p{margin:4px 0;opacity:.85}
@@ -375,9 +328,6 @@ footer a{color:var(--primary);font-weight:600}
   </div>
 </main>
 
-<!-- PAGE PROJET (contenu genere par renderProject) -->
-<main id="page-projet" class="page pj"></main>
-
 <!-- E6 -->
 <main id="page-e6" class="page">
   <div class="container">
@@ -390,7 +340,7 @@ footer a{color:var(--primary);font-weight:600}
         <li><strong>Mise en œuvre :</strong> déployer et configurer les services sur Windows Server (Active Directory, GPO).</li>
         <li><strong>Exploitation :</strong> auditer, automatiser avec PowerShell et sécuriser les comptes.</li>
       </ul>
-      <p>Les deux réalisations ci-dessous sont issues de mon <a href="#projet-ad" style="color:var(--primary);font-weight:600">projet Active Directory sous Windows Server 2019</a>.</p>
+      <p>Les deux réalisations ci-dessous sont issues de mon <a href="Projet_AD_Final%20(2).pdf" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">projet Active Directory sous Windows Server 2019</a>.</p>
     </div>
     <h2 class="h2-left">Les réalisations en cours de formation</h2>
     <div class="cards two" id="cards-e6"></div>
@@ -635,124 +585,47 @@ const PAGES = [['accueil','Accueil'],['e5','Epreuve E5'],['e6','Epreuve E6'],['e
 
 const INTERESTS = [['server','Réseaux'],['shield','Cybersécurité'],['layers','Virtualisation'],['zap','Gaming'],['monitor','Montage PC'],['target','Football']];
 
-/* Une entree = une carte E5 + sa page de presentation (#projet-<id>) */
+/* Une carte E5 = un clic qui ouvre directement la documentation (PDF) */
 const PROJECTS = {
-  linux:{section:'formation', cat:'Configuration & routage réseau Linux', card:'TP Linux : Topologie Routage',
+  linux:{section:"formation", cat:"Configuration & routage réseau Linux", card:"TP Linux : Topologie Routage",
     summary:"Routeur Linux (Debian 13) assurant le DHCP, le routage entre deux réseaux locaux et le NAT vers le WAN.",
-    tags:['Debian','Routage','DHCP','NAT'], type:'Projet académique', date:'2025 - 2026',
-    title:'Infrastructure réseau avec routage, DHCP et NAT',
-    overview:["Conception et mise en œuvre d'une infrastructure réseau virtualisée permettant à des postes Windows et Linux d'accéder au réseau WAN via un routeur Linux.",
-      "Le routeur central RTR-INFRA, sous Debian 13, attribue automatiquement les adresses IP (DHCP), route le trafic entre deux réseaux locaux séparés (LAN Windows 172.20.47.0/24 et LAN Linux 172.20.57.0/24) et traduit les adresses (NAT) pour l'accès à l'extérieur."],
-    features:[['server',"Serveur DHCP isc-dhcp-server avec une étendue par LAN"],['network',"Deux réseaux locaux isolés par des LAN Segments VMware"],['branch',"Routage IPv4 entre les LAN et le WAN"],['globe',"NAT MASQUERADE sur l'interface WAN"]],
-    challenges:[["Interfaces du routeur :","ens33 en DHCP côté WAN, ens37 (172.20.47.254) et ens38 (172.20.57.254) en statique comme passerelles des deux LAN."],
-      ["Configuration DHCP :","plages .100 à .200 sur chaque LAN, avec passerelle et serveurs DNS (1.1.1.1 et 8.8.8.8) distribués automatiquement."],
-      ["Tests de connectivité :","baux DHCP validés sur chaque client et échanges internes fonctionnels ; les tests vers 1.1.1.1 restent dépendants des restrictions de l'environnement de virtualisation."]],
-    tech:['Debian 13','Windows','isc-dhcp-server','Routage / NAT','VMware'],
-    info:[['Type','TP / Labo'],['Année','2025 - 2026'],['Statut','Terminé']],
-    resources:[['Voir le rapport PDF','TP_Linux__Topologie_Routage%20(1).pdf']]},
+    tags:["Debian", "Routage", "DHCP", "NAT"],
+    links:[["Voir la documentation", "TP_Linux__Topologie_Routage%20(1).pdf"]]},
 
-  haproxy:{section:'formation', cat:'Haute disponibilité', card:'Redondance & Load Balancing',
+  haproxy:{section:"formation", cat:"Haute disponibilité", card:"Redondance & Load Balancing",
     summary:"HAProxy répartit le trafic entre deux serveurs web et Heartbeat bascule automatiquement une IP virtuelle en cas de panne.",
-    tags:['HAProxy','Heartbeat','Apache2'], type:'Projet académique', date:'2025 - 2026',
-    title:'Haute disponibilité et répartition de charge : HAProxy + Heartbeat',
-    overview:["Mise en place d'une infrastructure web hautement disponible sur VMware Workstation : cinq machines virtuelles réparties sur un réseau WAN (192.168.0.0/24) et un réseau LAN (172.20.0.0/24).",
-      "HAProxy distribue les requêtes HTTP en round-robin entre deux serveurs Apache2/PHP. Heartbeat fait porter une adresse IP virtuelle (VIP 192.168.0.10) par le nœud actif et la bascule vers le nœud de secours en cas de panne : le client accède toujours au service par la même adresse."],
-    features:[['shuffle',"Répartition de charge round-robin entre SERV-WEB1 et SERV-WEB2"],['repeat',"Bascule automatique de la VIP vers HAProxy2 en une dizaine de secondes"],['activity',"Health-checks HTTP : un serveur web en panne est retiré automatiquement"],['bar',"Page de statistiques HAProxy et retour automatique (auto_failback)"]],
-    challenges:[["Éviter le split-brain :","un seul nœud doit porter la VIP à la fois ; vérification avec ip a sur chaque nœud."],
-      ["Configuration symétrique :","haproxy.cfg strictement identique sur les deux load balancers, puisque chacun peut devenir actif."],
-      ["Tests de panne :","arrêt de Heartbeat sur le nœud primaire, puis d'Apache sur un serveur web, sans interruption côté client."],
-      ["Limites identifiées :","Heartbeat est peu maintenu et son authentification repose sur MD5 ; les données des serveurs web ne sont pas synchronisées."]],
-    tech:['HAProxy','Heartbeat','Apache2 / PHP','Linux','VMware Workstation'],
-    info:[['Type','TP / Labo'],['Auteurs','Younes & Saidou'],['Année','2025 - 2026'],['Statut','Terminé']],
-    resources:[['Voir le rapport PDF','Haproxy_projet%20(1).pdf']]},
+    tags:["HAProxy", "Heartbeat", "Apache2"],
+    links:[["Voir la documentation", "Haproxy_projet%20(1).pdf"]]},
 
-  ad:{section:'formation', cat:'Administration système', card:'Active Directory, PowerShell et GPO',
+  ad:{section:"formation", cat:"Administration système", card:"Active Directory, PowerShell et GPO",
     summary:"Projet de synthèse Windows Server 2019 : contrôleur de domaine, audit, automatisation PowerShell et stratégies de groupe.",
-    tags:['Windows Server 2019','Active Directory','PowerShell','GPO'], type:'Projet de synthèse', date:'2025 - 2026',
-    title:'Administration Windows Server 2019 : Active Directory, PowerShell et GPO',
-    overview:["Simulation du déploiement complet d'une infrastructure d'entreprise, de l'installation du premier serveur jusqu'à l'automatisation de l'administration.",
-      "Un serveur Windows Server 2019 joue le rôle de contrôleur de domaine et un poste Windows 10 Pro est intégré au domaine. Le projet suit six étapes : Active Directory, politique d'audit, PowerShell en deux parties, intégration des postes clients et stratégies de groupe.",
-      "Ce projet sert de base à mes deux réalisations de l'épreuve E6."],
-    features:[['users',"Contrôleur de domaine AD DS, DNS intégré et zone de recherche inversée"],['lock',"Stratégie de mots de passe et verrouillage après 5 tentatives"],['eye',"Stratégie d'audit avancée pour tracer les événements de sécurité"],['terminal',"Scripts PowerShell idempotents, export CSV et rapports HTML"],['monitor',"Jonction d'un poste au domaine en graphique puis par PowerShell"],['layers',"GPO contradictoires : héritage LSDOU, Enforcer, blocage d'héritage"]],
-    challenges:[["Sécurisation des comptes :","renommage du compte Administrateur par défaut pour compliquer les attaques par force brute."],
-      ["Scripts fiables :","logique test, action puis vérification, pour qu'un script puisse s'exécuter plusieurs fois sans effet de bord."],
-      ["Diagnostic des GPO :","analyse des stratégies réellement appliquées avec rsop.msc et gpresult."]],
-    tech:['Windows Server 2019','AD DS','DNS','PowerShell 5.1','GPMC','Windows 10 Pro'],
-    info:[['Type','Projet de synthèse'],['Auteur','Younes FRI'],['Année','2025 - 2026'],['Statut','Terminé']],
-    resources:[['Voir le rapport PDF','Projet_AD_Final%20(2).pdf'],['Voir les réalisations E6','#e6']]},
+    tags:["Windows Server 2019", "Active Directory", "PowerShell", "GPO"],
+    links:[["Voir la documentation", "Projet_AD_Final%20(2).pdf"]]},
 
-  ocs:{section:'formation', cat:'Gestion de parc', card:'Administration OCS/GLPI',
+  ocs:{section:"formation", cat:"Gestion de parc", card:"Administration OCS/GLPI",
     summary:"Inventaire automatique avec OCS Inventory NG et gestion de parc avec GLPI sur un serveur Debian.",
-    tags:['OCS Inventory NG','GLPI','MariaDB','Apache2'], type:'Projet académique', date:'2025 - 2026',
-    title:'Gestion de parc : OCS Inventory NG et GLPI',
-    overview:["Déploiement sur un serveur Debian d'OCS Inventory NG 2.12.3, qui inventorie automatiquement les machines, et de GLPI 11.0.1, l'outil de gestion de parc et d'assistance.",
-      "Le serveur dispose de deux interfaces : une pour l'administration (192.168.114.130) et une pour le réseau des agents (172.20.0.10). Les données sont stockées dans MariaDB et les interfaces web sont servies par Apache2."],
-    features:[['database',"Bases dédiées ocsweb et dbglpi sous MariaDB"],['download',"Agents OCS déployés sur deux machines Linux et un poste Windows"],['server',"Interfaces web OCS Reports et GLPI publiées par Apache2"],['shield',"Suppression d'install.php et changement des identifiants par défaut"]],
-    challenges:[["Mise à jour du schéma :","passage de la base OCS de la version 7068 à 7079 lors de la première connexion."],
-      ["Alertes de sécurité :","fichier install.php encore présent et identifiants par défaut actifs, corrigés avant l'exploitation."],
-      ["Agent Windows :","gestion de la validation des certificats dans un environnement de test sans SSL."]],
-    tech:['Debian','OCS Inventory NG 2.12.3','GLPI 11.0.1','MariaDB','Apache2'],
-    info:[['Type','TP / Labo'],['Année','2025 - 2026'],['Statut','Terminé']],
-    resources:[['Voir le rapport PDF','ocs-glpi-documentation%20(1).pdf']]},
+    tags:["OCS Inventory NG", "GLPI", "MariaDB", "Apache2"],
+    links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]},
 
-  annonce:{section:'formation', cat:'Développement web', card:'AnnonceExpress',
+  annonce:{section:"formation", cat:"Développement web", card:"AnnonceExpress",
     summary:"Plateforme de petites annonces en PHP et MySQL : dépôt, consultation, modification et suppression.",
-    tags:['PHP','MySQL','CRUD'], type:'Projet académique', date:'Juin 2026',
-    title:'AnnonceExpress : plateforme de petites annonces en PHP / MySQL',
-    overview:["Réalisation en binôme d'une plateforme qui reprend les fonctions essentielles d'un site de petites annonces : déposer, consulter, modifier et supprimer une annonce.",
-      "Le site est développé en PHP natif avec une base MySQL, testé en local sous XAMPP et versionné avec GitHub Desktop. J'étais en charge du développement : PHP, CSS et base de données."],
-    features:[['layers',"CRUD complet des annonces"],['image',"Ajout de photos (jpg, png, gif, webp) avec nom de fichier régénéré"],['grid',"Grille responsive et formulaire de modification pré-rempli"],['lock',"Requêtes préparées, htmlspecialchars et vérification du propriétaire"]],
-    challenges:[["bind_param :","un espace dans la chaîne de types bloquait la requête ; vérification rigoureuse des paramètres."],
-      ["Photo écrasée à la modification :","ajout d'un champ caché qui conserve l'ancienne image."],
-      ["Headers already sent :","traitement PHP déplacé avant le rendu HTML."],
-      ["InnoDB lock timeout :","transactions bloquées par phpMyAdmin resté ouvert pendant les tests."]],
-    tech:['PHP','MySQL (mysqli)','HTML / CSS','XAMPP','GitHub Desktop','Trello'],
-    info:[['Type','Projet en binôme'],['Auteurs','Younes & Saidou'],['Livraison','26 juin 2026'],['Statut','Terminé']],
-    resText:"Consulter la présentation du projet et son code source.",
-    resources:[['Voir la présentation PDF','AnnonceExpress_presentation%20(1).pdf'],['Voir le code sur GitHub','https://github.com/Youks95/AnnonceExpress']]},
+    tags:["PHP", "MySQL", "CRUD"],
+    links:[["Voir la documentation", "AnnonceExpress_presentation%20(1).pdf"]]},
 
-  ocsbc:{section:'pro', cat:'Gestion de parc', card:'Inventaire du parc avec OCS Inventory NG',
+  ocsbc:{section:"pro", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
     summary:"Mise en place d'OCS Inventory NG sur une machine virtuelle Debian pour inventorier le parc de l'entreprise.",
-    tags:['OCS Inventory NG','Debian','MariaDB','Apache2'], type:'Projet professionnel', date:'Alternance',
-    title:'Inventaire du parc avec OCS Inventory NG',
-    overview:["Mise en place d'un outil d'inventaire automatique du parc informatique chez Bernard Controls.",
-      "Le serveur devait initialement être installé sous Windows Server. En préparant l'installation, j'ai constaté que la version serveur pour Windows n'est plus maintenue depuis 2014 : j'ai donc réorienté le déploiement vers une machine virtuelle Linux (Debian, MariaDB, Apache2, OCS-NG 2.12.3)."],
-    features:[['server',"Serveur OCS Inventory NG 2.12.3 sur machine virtuelle Debian"],['database',"Base MariaDB et interface web Apache2"],['file',"Installation guidée par ma documentation OCS-NG / GLPI"]],
-    challenges:[["Choix technique :","abandon de la piste Windows Server au profit de Linux, seule version serveur encore maintenue."],
-      ["Réutilisation de l'existant :","application en entreprise de la procédure documentée en formation."]],
-    tech:['OCS Inventory NG 2.12.3','Debian','MariaDB','Apache2'],
-    info:[['Type','Projet en entreprise'],['Entreprise','Bernard Controls'],['Statut','Déployé']],
-    resText:"Consulter la procédure d'installation suivie.",
-    resources:[['Voir la procédure PDF','ocs-glpi-documentation%20(1).pdf']]},
+    tags:["OCS Inventory NG", "Debian", "MariaDB", "Apache2"],
+    links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]},
 
-  support:{section:'pro', cat:'Support informatique', card:'Support utilisateur et maintenance du parc',
+  support:{section:"pro", cat:"Support informatique", card:"Support utilisateur et maintenance du parc", status:"en cours",
     summary:"Traitement des incidents du quotidien : applications, mises à jour, pilotes, comptes et postes de travail.",
-    tags:['Windows','Active Directory','Teams','Dell'], type:'Projet professionnel', date:'Alternance',
-    title:'Support utilisateur et maintenance du parc',
-    overview:["Au quotidien, je traite les demandes et incidents des utilisateurs : diagnostic, résolution, puis retour à l'utilisateur.",
-      "Voici quelques interventions représentatives."],
-    features:[['msg',"Historique Teams disparu : réinitialisation du cache du nouveau Teams"],['download',"Dell Command Update : erreur 1603 liée au service Windows Installer désactivé"],['cpu',"Pilote Intel RST chargé pendant l'installation de Windows"],['users',"Mots de passe AD : stratégie de domaine, FGPP, événements 4723 et 4724"],['drive',"Création de clés USB d'installation Windows 11"],['key',"Réinitialisation de comptes locaux"]],
-    challenges:[["Teams :","renommage du dossier LocalCache du package MSTeams en _old, puis relance de l'application."],
-      ["Installation bloquée :","identification du service Windows Installer désactivé derrière l'erreur 1603."],
-      ["Comptes Active Directory :","analyse de la stratégie de mot de passe et des journaux de sécurité pour expliquer un changement refusé."]],
-    tech:['Windows 10 / 11','Active Directory','Microsoft Teams','Dell Command Update','Intel RST'],
-    info:[['Type','Missions en entreprise'],['Entreprise','Bernard Controls'],['Statut','En cours']],
-    resources:[]},
+    tags:["Windows", "Active Directory", "Teams", "Dell"],
+    links:[]},
 
-  portfolio:{section:'perso', cat:'Développement web', card:'Conception du portfolio numérique',
+  portfolio:{section:"perso", cat:"Développement web", card:"Conception du portfolio numérique",
     summary:"Développement du site présentant mon parcours, hébergé sur GitHub Pages.",
-    tags:['HTML','CSS','JavaScript','GitHub Pages'], type:'Projet personnel', date:'2026',
-    title:'Développement web : portfolio personnel',
-    overview:["Conception du site qui présente mon parcours, mes épreuves E5 et E6, mon alternance et ma veille technologique.",
-      "Le site tient dans un seul fichier HTML : les pages, les fiches projets et les schémas sont générés en JavaScript à partir de données, ce qui permet d'ajouter un projet sans dupliquer de code."],
-    features:[['grid',"Design responsive : ordinateur, tablette et mobile"],['layers',"Navigation entre les pages sans rechargement"],['menu',"Menu burger sur mobile"],['file',"Aperçu des PDF intégré (CV, tableau de synthèse)"]],
-    challenges:[["Architecture :","séparer les données (projets, liens) de l'affichage pour faciliter la maintenance."],
-      ["Responsive :","passage du menu horizontal au menu burger et grilles adaptatives."],
-      ["Déploiement :","mise en ligne et mises à jour via un dépôt GitHub et GitHub Pages."]],
-    tech:['HTML5','CSS3','JavaScript','GitHub Pages'],
-    info:[['Type','Personnel'],['Auteur','Younes FRI'],['Année','2026'],['Statut','En ligne']],
-    resText:"Consulter le site en ligne et son code source.",
-    resources:[['Visiter le site','https://youks95.github.io/porfolio-2/'],['Voir le dépôt GitHub','https://github.com/Youks95/porfolio-2']]}
+    tags:["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    links:[["Visiter le site", "https://youks95.github.io/porfolio-2/"], ["Voir le dépôt GitHub", "https://github.com/Youks95/porfolio-2"]]}
 };
 const ORDER = Object.keys(PROJECTS);
 
@@ -760,11 +633,11 @@ const E6 = [
   {cat:'Réalisation n°1', title:'Contrôleur de domaine et politique de sécurité des comptes',
    text:"Installation d'un contrôleur de domaine Windows Server 2019 et mise en place d'une politique de sécurité des comptes.",
    tags:['Active Directory','Windows Server 2019','Sécurité des comptes'],
-   links:[['Fiche réalisation','Fiche_Realisation_1_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf'],['Présentation du projet','#projet-ad']]},
+   links:[['Fiche réalisation','Fiche_Realisation_1_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]},
   {cat:'Réalisation n°2', title:'Audit, PowerShell et GPO',
    text:"Audit de l'annuaire, scripts PowerShell et stratégies de groupe pour administrer et sécuriser le parc.",
    tags:['Active Directory','PowerShell','GPO'],
-   links:[['Fiche réalisation','Fiche_Realisation_2_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf'],['Présentation du projet','#projet-ad']]}
+   links:[['Fiche réalisation','Fiche_Realisation_2_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]}
 ];
 
 const VEILLE_PLACEHOLDER = [
@@ -781,20 +654,22 @@ const TOOLS = [
 
 /* ---------- Rendu ---------- */
 const tagsHTML = list => list.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
-const statusOf = p => (p.info.find(r=>r[0]==='Statut')||[])[1];
 const linkAttrs = u => u.startsWith('#') ? '' : ' target="_blank" rel="noopener"';
 
 function projectCard(id){
-  const p = PROJECTS[id], st = statusOf(p);
-  return `<a class="card" href="#projet-${id}">
+  const p = PROJECTS[id];
+  const links = p.links.length
+    ? p.links.map(([t,u],i)=>`<a class="${i?'sec':'main'}" href="${esc(u)}"${linkAttrs(u)}>${esc(t)} →</a>`).join('')
+    : '<span class="none">Documentation à venir</span>';
+  return `<article class="card">
     <div class="thumb diag">${diagram(D[id])}</div>
     <div class="card-body">
-      <span class="cat">${esc(p.cat)}${st==='En cours'?'<span class="status">en cours</span>':''}</span>
+      <span class="cat">${esc(p.cat)}${p.status?`<span class="status">${esc(p.status)}</span>`:''}</span>
       <h3>${esc(p.card)}</h3>
       <p>${esc(p.summary)}</p>
       <div class="tags">${tagsHTML(p.tags)}</div>
-      <span class="more">Voir le projet →</span>
-    </div></a>`;
+      <div class="links">${links}</div>
+    </div></article>`;
 }
 
 function linkCard(c, thumbHTML){
@@ -810,46 +685,6 @@ function linkCard(c, thumbHTML){
       <div class="tags">${tagsHTML(c.tags)}</div>
       <div class="links">${links}</div>
     </div></article>`;
-}
-
-function renderProject(id){
-  const p = PROJECTS[id];
-  const feats = p.features.map(([i,t])=>`<div class="feat">${ic(i)}<span>${esc(t)}</span></div>`).join('');
-  const chals = p.challenges.map(([b,t])=>`<div class="chal"><span class="ico">${ic('tool')}</span><span><strong>${esc(b)}</strong> ${esc(t)}</span></div>`).join('');
-  const info = p.info.map(([l,v])=>{
-    const cls = l==='Statut' ? (v==='En cours'?' prog':' done') : '';
-    return `<div class="row"><span class="lab">${esc(l)}</span><span class="val${cls}">${esc(v)}</span></div>`;
-  }).join('');
-  const res = p.resources.length ? `<div class="side-card"><h2>${ic('file')}Ressources</h2>
-      <p>${esc(p.resText||'Consulter la documentation technique complète de ce projet.')}</p>
-      ${p.resources.map(([l,u],i)=>`<a class="cta${i?' cta2':''}" href="${esc(u)}"${linkAttrs(u)}>${esc(l)}</a>`).join('')}</div>` : '';
-  const k = ORDER.indexOf(id);
-  const others = [ORDER[(k+1)%ORDER.length], ORDER[(k+2)%ORDER.length]].map(o=>{
-    const q = PROJECTS[o];
-    return `<a class="other" href="#projet-${o}"><div class="othumb">${diagram(D[o])}</div>
-      <div class="ob"><h3>${esc(q.card)}</h3><p>${esc(q.summary)}</p><div class="otags">${q.tags.slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`;
-  }).join('');
-  $('page-projet').innerHTML = `<div class="container pj-in">
-    <a class="pj-back" href="#e5" data-section="sec-${p.section}">${ic('left')}Retour à l'épreuve E5</a>
-    <div class="pj-hero">${diagram(D[id])}</div>
-    <div class="pj-meta"><span class="badge">${esc(p.type)}</span><span class="badge date">${ic('calendar')}${esc(p.date)}</span></div>
-    <h1>${esc(p.title)}</h1>
-    <div class="pj-grid">
-      <div>
-        <section class="pj-block"><h2>Aperçu du projet</h2>${p.overview.map(t=>`<p>${esc(t)}</p>`).join('')}</section>
-        <section class="pj-block"><h2>Fonctionnalités principales</h2><div class="feat-grid">${feats}</div></section>
-        <section class="pj-block"><h2>Défis techniques</h2><div class="chal-list">${chals}</div></section>
-      </div>
-      <aside class="pj-side">
-        <div class="side-card"><h2>${ic('code')}Technologies</h2><div class="tech-tags">${p.tech.map(t=>`<span class="tech">${esc(t)}</span>`).join('')}</div></div>
-        <div class="side-card"><h2>${ic('info')}Informations</h2>${info}</div>
-        ${res}
-      </aside>
-    </div>
-    <h2 class="other-h">Autres projets</h2>
-    <div class="other-grid">${others}</div>
-  </div>`;
-  document.title = p.title + ' - Younes FRI';
 }
 
 function render(){
@@ -879,10 +714,11 @@ function render(){
 const MAIN = PAGES.map(p=>p[0]);
 let pendingSection = null;
 function route(){
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('projet-')) h = 'e5';
   let page = h, nav = h;
-  if(h.startsWith('projet-') && PROJECTS[h.slice(7)]){ renderProject(h.slice(7)); page = 'projet'; nav = 'e5'; }
-  else { if(!MAIN.includes(h)) page = nav = 'accueil'; document.title = DEFAULT_TITLE; }
+  if(!MAIN.includes(h)) page = nav = 'accueil';
+  document.title = DEFAULT_TITLE;
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav===nav));
   $('mobile-menu').classList.remove('open'); $('menu-button').setAttribute('aria-expanded','false');
