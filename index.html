@@ -384,14 +384,14 @@ footer a{color:var(--primary);font-weight:600}
       </div>
       <div class="panel blue" style="border-left-color:var(--secondary)">
         <h3 style="color:var(--secondary)">Ma méthode</h3>
-        <p><span class="ph">À compléter : fréquence, temps consacré, outils réellement utilisés.</span></p>
+        <p>Une session d'environ 30 minutes par semaine : lecture des bulletins CERT-FR et des sites spécialisés, tri des alertes qui concernent Active Directory, puis fiche de synthèse datée avec la source et ce que j'en retiens pour mon alternance.</p>
       </div>
     </div>
 
-    <div class="theme"><div class="k">Thématique 1</div><h2><span class="ph">Titre de la thématique</span></h2><p><span class="ph">Une phrase qui explique pourquoi tu suis ce sujet.</span></p></div>
+    <div class="theme"><div class="k">Thème : la sécurité d'Active Directory</div><h2>Vulnérabilités et alertes</h2><p>L'annuaire Active Directory gère les comptes et les droits de toute l'entreprise : c'est le service que les attaquants visent en priorité. Je suis les failles publiées et les correctifs à appliquer, car je travaille sur un AD en projet de formation et en alternance.</p></div>
     <div class="cards" id="cards-veille1" style="margin-bottom:24px"></div>
 
-    <div class="theme"><div class="k">Thématique 2</div><h2><span class="ph">Titre de la thématique</span></h2><p><span class="ph">Une phrase qui explique pourquoi tu suis ce sujet.</span></p></div>
+    <div class="theme"><div class="k">Thème : la sécurité d'Active Directory</div><h2>Référentiels et bonnes pratiques</h2><p>Les alertes disent ce qui est attaqué. Ces guides officiels disent comment configurer et administrer l'annuaire pour limiter les risques.</p></div>
     <div class="cards" id="cards-veille2"></div>
 
     <h2 class="h2-left">Mes outils de veille</h2>
@@ -609,16 +609,34 @@ const E6 = [
    links:[['Fiche réalisation','Fiche_Realisation_2_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]}
 ];
 
-const VEILLE_PLACEHOLDER = [
-  {icon:'rss', thumb:'Article', cat:'Mois Année', title:"Titre de l'article", text:"Résumé en deux ou trois phrases : ce que dit l'article et pourquoi il compte pour ton métier.", tags:['Mot-clé'], links:[], ph:true},
-  {icon:'rss', thumb:'Article', cat:'Mois Année', title:"Titre de l'article", text:"Résumé en deux ou trois phrases : ce que dit l'article et pourquoi il compte pour ton métier.", tags:['Mot-clé'], links:[], ph:true}
+const VEILLE_ALERTES = [
+  {icon:'shield', thumb:'Alerte', cat:'Mai 2026', title:"Netlogon : faille critique sur les contrôleurs de domaine (CVE-2026-41089)",
+   text:"Faille de score 9.8, corrigée au Patch Tuesday du 12 mai 2026 et exploitée activement. Elle touche tous les Windows Server qui servent de contrôleurs de domaine. À retenir : appliquer les correctifs mensuels sur tous les contrôleurs, dans la même fenêtre de maintenance.",
+   tags:['Netlogon','CVSS 9.8','Patch Tuesday'], links:[["Lire la source","https://connect.securonix.com/threat-research-intelligence-62/cve-2026-41089-windows-netlogon-cldap-stack-overflow-now-actively-exploited-351"]]},
+  {icon:'lock', thumb:'Alerte', cat:'Juillet 2026', title:"Certighost : usurper un contrôleur de domaine via AD CS (CVE-2026-54121)",
+   text:"Une faille des services de certificats AD CS permet à un simple utilisateur du domaine de se faire passer pour un contrôleur de domaine. Corrigée en juillet 2026, avec un code d'exploitation public. À retenir : vérifier si AD CS est installé et limiter ses modèles de certificats.",
+   tags:['AD CS','CVSS 8.8','Certificats'], links:[["Lire la source","https://thehackernews.com/2026/07/certighost-exploit-lets-low-privileged.html"]]},
+  {icon:'rss', thumb:'Alerte', cat:'Avril 2026', title:"Exécution de code à distance dans Active Directory (CVE-2026-33826)",
+   text:"Un attaquant déjà authentifié peut envoyer un appel RPC malveillant pour exécuter du code sur un serveur du domaine. Microsoft a publié le correctif le 14 avril 2026. À retenir : un compte standard compromis suffit, d'où l'intérêt de limiter les droits.",
+   tags:['RPC','CVSS 8.0','Droits'], links:[["Lire la source","https://cybersecuritynews.com/windows-active-directory-vulnerability/amp/"]]}
+];
+const VEILLE_REFERENTIELS = [
+  {icon:'book', thumb:'Guide ANSSI', cat:'Octobre 2023', title:"Administration sécurisée des SI reposant sur Active Directory",
+   text:"Guide de référence de l'ANSSI : organisation des comptes d'administration, cloisonnement des postes et des serveurs, protection des secrets. C'est la base pour justifier les choix de sécurité d'un AD.",
+   tags:['ANSSI','Administration','Comptes à privilèges'], links:[["Voir le guide","https://cyber.gouv.fr/publications/recommandations-pour-ladministration-securisee-des-si-reposant-sur-ad"]]},
+  {icon:'server', thumb:'Fiche ANSSI', cat:'Octobre 2025', title:"Windows Server : sécurisation initiale d'un serveur membre du domaine",
+   text:"Fiche courte de l'ANSSI sur les premières étapes à suivre avant et après l'installation d'un Windows Server (2016 et suivants) membre d'un domaine AD DS. Utile pour la préparation d'une VM serveur en TP.",
+   tags:['Windows Server','AD DS','Durcissement'], links:[["Voir la fiche","https://cyber.gouv.fr/sites/default/files/document/anssi_essentiels_serveur_Windows_membre_AD_DS_v1.0.pdf"]]},
+  {icon:'shield', thumb:'Microsoft', cat:'Documentation', title:"Meilleures pratiques pour la sécurisation d'Active Directory",
+   text:"Documentation officielle de Microsoft sur la protection de l'annuaire : comptes à privilèges, contrôleurs de domaine, surveillance. Elle complète les guides de l'ANSSI avec le point de vue de l'éditeur.",
+   tags:['Microsoft','Bonnes pratiques'], links:[["Lire la documentation","https://docs.microsoft.com/fr-fr/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"]]}
 ];
 
 const TOOLS = [
   ['CF','CERT-FR',"Centre gouvernemental de veille et d'alerte : bulletins et avis de sécurité officiels.",'https://www.cert.ssi.gouv.fr/'],
   ['IT','IT-Connect',"Site francophone d'administration système : tutoriels Windows, Linux, PowerShell, Active Directory.",'https://www.it-connect.fr/'],
-  ['GA','Google Actualités',"Alertes sur des mots-clés choisis pour suivre l'actualité en continu.",'https://news.google.com/'],
-  ['in','LinkedIn',"Suivi d'experts en cybersécurité et en administration système.",'https://www.linkedin.com/']
+  ['AN','ANSSI',"Guides et recommandations officiels pour sécuriser Active Directory et Windows Server.",'https://cyber.gouv.fr/'],
+  ['HN','The Hacker News',"Actualité internationale des failles et des attaques, avec les vulnérabilités Microsoft.",'https://thehackernews.com/']
 ];
 
 /* ---------- Rendu ---------- */
@@ -667,8 +685,8 @@ function render(){
   ['ic-eye-cv','ic-eye-e5'].forEach(i=>$(i).innerHTML = ic('eye'));
   ['formation','pro'].forEach(s=>$('cards-'+s).innerHTML = ORDER.filter(id=>PROJECTS[id].section===s).map(projectCard).join(''));
   $('cards-e6').innerHTML = E6.map(c=>linkCard(c, `<div class="thumb diag">${diagram(D.ad)}</div>`)).join('');
-  const veille = VEILLE_PLACEHOLDER.map(c=>linkCard(c, `<div class="thumb">${ic(c.icon)}<span>${esc(c.thumb)}</span></div>`)).join('');
-  $('cards-veille1').innerHTML = veille; $('cards-veille2').innerHTML = veille;
+  const vCards = list => list.map(c=>linkCard(c, `<div class="thumb">${ic(c.icon)}<span>${esc(c.thumb)}</span></div>`)).join('');
+  $('cards-veille1').innerHTML = vCards(VEILLE_ALERTES); $('cards-veille2').innerHTML = vCards(VEILLE_REFERENTIELS);
   $('tools').innerHTML = TOOLS.map(([b,n,d,u])=>`<div class="tool"><div class="badge-t">${b}</div><h3>${n}</h3><p>${d}</p><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}</a></div>`).join('');
 
   const row = (icon,color,label,val,href)=>`<div class="c-item"><div class="c-ico" style="background:${color}">${ic(icon)}</div><div><p class="l">${label}</p><p class="v">${val?(href?`<a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(val)}</a>`:esc(val)):'<span class="ph">à compléter</span>'}</p></div></div>`;
