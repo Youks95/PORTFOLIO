@@ -329,8 +329,8 @@ footer a{color:var(--primary);font-weight:600}
       <h2 style="font-size:1.25rem;margin:24px 0 12px">Objectifs de l'épreuve</h2>
       <ul class="obj">
         <li><strong>Conception :</strong> analyser un besoin et choisir une architecture adaptée.</li>
-        <li><strong>Mise en œuvre :</strong> déployer et configurer les services sur Windows Server (Active Directory, GPO).</li>
-        <li><strong>Exploitation :</strong> auditer, automatiser avec PowerShell et sécuriser les comptes.</li>
+        <li><strong>Mise en œuvre :</strong> déployer et configurer les services sur Windows Server (Active Directory, DNS).</li>
+        <li><strong>Exploitation :</strong> gérer les comptes utilisateurs et sécuriser les accès (mots de passe, verrouillage).</li>
       </ul>
       <p>Les deux réalisations ci-dessous sont issues de mon <a href="Projet_AD_Final%20(2).pdf" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600">projet Active Directory sous Windows Server 2019</a>.</p>
     </div>
@@ -593,13 +593,13 @@ const PROJECTS = {
 const ORDER = Object.keys(PROJECTS);
 
 const E6 = [
-  {cat:'Réalisation n°1', title:'Contrôleur de domaine et politique de sécurité des comptes',
-   text:"Installation d'un contrôleur de domaine Windows Server 2019 et mise en place d'une politique de sécurité des comptes.",
-   tags:['Active Directory','Windows Server 2019','Sécurité des comptes'],
+  {cat:'Réalisation n°1', title:"Installation d'Active Directory et création des comptes",
+   text:"Installation du rôle AD DS sur Windows Server 2019, promotion en contrôleur de domaine (nouvelle forêt), création d'un compte utilisateur et renommage du compte Administrateur par défaut.",
+   tags:['Active Directory','Windows Server 2019','Comptes utilisateurs'],
    links:[['Fiche réalisation','Fiche_Realisation_1_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]},
-  {cat:'Réalisation n°2', title:'Audit, PowerShell et GPO',
-   text:"Audit de l'annuaire, scripts PowerShell et stratégies de groupe pour administrer et sécuriser le parc.",
-   tags:['Active Directory','PowerShell','GPO'],
+  {cat:'Réalisation n°2', title:'Politique de mots de passe et verrouillage des comptes',
+   text:"Configuration de la Default Domain Policy : complexité et durée de vie des mots de passe, puis verrouillage du compte après 5 tentatives échouées pour limiter les attaques par force brute.",
+   tags:['Active Directory','GPO','Sécurité des comptes'],
    links:[['Fiche réalisation','Fiche_Realisation_2_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]}
 ];
 
