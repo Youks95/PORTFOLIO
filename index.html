@@ -550,7 +550,15 @@ const D = {
     nodes:[{id:'win',x:30,y:40,w:270,h:80,t:'Windows Server',s:'version serveur OCS\nnon maintenue depuis 2014',tone:'red',dash:true},
            {id:'vm',x:470,y:40,w:300,h:80,t:'VM Debian',s:'OCS-NG 2.12.3\nMariaDB, Apache2',tone:'green'},
            {id:'parc',x:470,y:196,w:300,h:64,t:'Parc informatique',s:'Bernard Controls',tone:'blue'}],
-    edges:[{a:'win',b:'vm',label:'réorientation',arrow:true,dash:true,tone:'red'},{a:'parc',b:'vm',label:'inventaire',arrow:true,tone:'blue'}]}
+    edges:[{a:'win',b:'vm',label:'réorientation',arrow:true,dash:true,tone:'red'},{a:'parc',b:'vm',label:'inventaire',arrow:true,tone:'blue'}]},
+  itsd:{w:800,h:290,label:"Application Power Apps ITSD : les utilisateurs envoient demandes et incidents, traités par le Service Desk",
+    nodes:[{id:'usr',x:30,y:40,w:200,h:70,t:'Utilisateurs',s:'demandes et incidents',tone:'gray'},
+           {id:'app',x:300,y:40,w:200,h:70,t:'ITSD - Power Apps',s:'IT Management',tone:'blue'},
+           {id:'it',x:570,y:40,w:200,h:70,t:'Service Desk IT',s:'traitement des tickets',tone:'green'},
+           {id:'req',x:300,y:190,w:200,h:62,t:'Demandes',s:'To Do, Pending, Closed',tone:'orange'},
+           {id:'inc',x:570,y:190,w:200,h:62,t:'Incidents',s:'In progress, On hold',tone:'orange'}],
+    edges:[{a:'usr',b:'app',arrow:true,tone:'blue'},{a:'app',b:'it',arrow:true,tone:'green'},
+           {a:'app',b:'req',dash:true,tone:'orange'},{a:'it',b:'inc',dash:true,tone:'orange'}]}
 
 };
 
@@ -585,7 +593,7 @@ const PROJECTS = {
     tags:["PHP", "MySQL", "CRUD"],
     links:[["Voir la documentation", "AnnonceExpress_presentation%20(1).pdf"]]},
 
-  ocsbc:{section:"pro", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
+  ocsbc:{section:"pro", status:"En cours", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
     summary:"Mise en place d'OCS Inventory NG sur une machine virtuelle Debian pour inventorier le parc de l'entreprise.",
     tags:["OCS Inventory NG", "Debian", "MariaDB", "Apache2"],
     links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]},
