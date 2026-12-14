@@ -145,6 +145,11 @@ form input:focus,form textarea:focus{outline:2px solid var(--primary);border-col
 .links a,.card .more{color:var(--primary);font-weight:600}
 .links a:hover,a.card:hover .more{text-decoration:underline}
 .links .none{color:var(--gray-600);font-size:.875rem}
+.year-head{display:flex;align-items:center;gap:12px;font-size:1.25rem;font-weight:700;margin:0 0 8px;color:var(--dark)}
+.year-head .badge-y{background:var(--primary);color:#fff;border-radius:9999px;padding:4px 14px;font-size:.85rem;letter-spacing:.02em}
+.year-head .when{color:var(--gray-600);font-weight:500;font-size:.95rem}
+.year-intro{color:var(--gray-600);font-size:.95rem;margin:0 0 28px;max-width:860px}
+.year-pill{display:inline-block;font-size:.7rem;font-weight:700;background:#e8f1fc;color:var(--primary);border-radius:9999px;padding:2px 10px;margin-left:8px;text-transform:none}
 .status{display:inline-block;font-size:.75rem;font-weight:700;background:#fff3cd;color:#856404;border-radius:9999px;padding:2px 10px;margin-left:8px;text-transform:none}
 
 /* E6 / Entreprise / Veille */
@@ -311,7 +316,14 @@ footer a{color:var(--primary);font-weight:600}
     </div>
 
     <h2 class="h2-left" id="sec-formation">Réalisations en cours de formation</h2>
-    <div class="cards" id="cards-formation"></div>
+
+    <h3 class="year-head" id="sec-annee-1"><span class="badge-y">1re année</span><span class="when">2025-2026</span></h3>
+    <p class="year-intro">Travaux pratiques et projets réalisés en première année de BTS SIO.</p>
+    <div class="cards" id="cards-formation-1"></div>
+
+    <h3 class="year-head" id="sec-annee-2"><span class="badge-y">2e année</span><span class="when">2026-2027</span></h3>
+    <p class="year-intro">Projet <strong>Plateforme</strong> : infrastructure complète de l'entreprise fictive StadiumCompany (domaine <strong>stadiumcompany.local</strong>), déployée sous VMware selon le document d'environnement technologique officiel. Une documentation technique par service.</p>
+    <div class="cards" id="cards-formation-2"></div>
 
     <h2 class="h2-left" id="sec-pro">Réalisations en milieu professionnel</h2>
     <div class="cards" id="cards-pro"></div>
@@ -562,43 +574,101 @@ const D = {
 
 };
 
+/* Schéma de la plateforme StadiumCompany, avec les machines concernées mises en évidence */
+function platDiag(hl, label){
+  const n = (id,x,y,w,h,t,s) => ({id,x,y,w,h,t,s,tone: hl.includes(id)?'orange':'gray', dash: !hl.includes(id)});
+  return {w:800,h:380,label,
+    zones:[{x:12,y:118,w:472,h:250,label:'LAN serveurs – 172.20.1.0/24',tone:'blue'},
+           {x:496,y:118,w:140,h:250,label:'Équipes .2.0/24',tone:'green'},
+           {x:648,y:118,w:140,h:250,label:'DMZ .4.0/24',tone:'orange'}],
+    nodes:[n('heim',300,16,200,60,'HEIMDALL','pfSense – passerelle .1'),
+           n('hermes',30,158,140,64,'HERMES','172.20.1.2'), n('nep1',180,158,140,64,'NEPTUNE1','172.20.1.3'), n('nep2',330,158,140,64,'NEPTUNE2','172.20.1.4'),
+           n('ares',30,276,140,64,'ARES','172.20.1.14'), n('kr1',180,276,140,64,'KRATOS1','172.20.1.5'), n('kr2',330,276,140,64,'KRATOS2','172.20.1.6'),
+           n('pc',506,214,120,72,'PC1 à PC3','Windows 11\nDHCP'), n('zimbra',658,214,120,72,'XMAIL','Zimbra\n172.20.4.2')],
+    edges:[{a:'heim',b:'nep1',tone:'blue'},{a:'heim',b:'pc',tone:'green'},{a:'heim',b:'zimbra',tone:'orange'}]};
+}
+Object.assign(D, {
+  pf_heimdall: platDiag(['heim'], 'Plateforme : pare-feu Heimdall'),
+  pf_dns: platDiag(['ares'], 'Plateforme : serveur DNS Ares'),
+  pf_ad: platDiag(['hermes','nep1','nep2'], 'Plateforme : contrôleurs de domaine'),
+  pf_dhcp: platDiag(['kr1','kr2'], 'Plateforme : serveurs DHCP Kratos'),
+  pf_clients: platDiag(['pc'], 'Plateforme : postes clients'),
+  pf_profils: platDiag(['ares','hermes'], 'Plateforme : profils itinérants'),
+  pf_zimbra: platDiag(['zimbra','heim'], 'Plateforme : messagerie Zimbra')
+});
+
 /* ---------- Donnees ---------- */
 const PAGES = [['accueil','Accueil'],['e5','Epreuve E5'],['e6','Epreuve E6'],['entreprise','Entreprise'],['veille','Veille Technologique']];
 
 
 /* Une carte E5 = un clic qui ouvre directement la documentation (PDF) */
 const PROJECTS = {
-  linux:{section:"formation", cat:"Configuration & routage réseau Linux", card:"TP Linux : Topologie Routage",
+  pf_heimdall:{section:"formation", year:2, cat:"Réseau & sécurité", card:"Pare-feu pfSense Heimdall",
+    summary:"Passerelle de tous les réseaux de la plateforme : adressage des interfaces (serveurs, équipes, DMZ), règles de filtrage et relais DHCP.",
+    tags:["pfSense", "VLAN", "Filtrage", "Relais DHCP"],
+    links:[["Voir la documentation", "Plateforme/1_Pare-feu_pfSense_Heimdall.pdf"], ["Version Word", "Plateforme/1_Pare-feu_pfSense_Heimdall.docx"]]},
+
+  pf_dns:{section:"formation", year:2, cat:"Services réseau", card:"Serveur DNS Ares",
+    summary:"Zone stadiumcompany.local avec mises à jour dynamiques, sous-domaine it pour le domaine enfant et tests de résolution.",
+    tags:["DNS", "Windows Server", "nslookup"],
+    links:[["Voir la documentation", "Plateforme/2_Serveur_DNS_Ares.pdf"], ["Version Word", "Plateforme/2_Serveur_DNS_Ares.docx"]]},
+
+  pf_ad:{section:"formation", year:2, cat:"Administration système", card:"Active Directory multi-sites",
+    summary:"Forêt stadiumcompany.local sur HERMES, contrôleur supplémentaire NEPTUNE1, domaine enfant it sur NEPTUNE2 et sites Paris, Londres, Tokyo.",
+    tags:["AD DS", "Windows Server 2025", "FSMO", "Sites"],
+    links:[["Voir la documentation", "Plateforme/3_Active_Directory_Hermes_Neptune.pdf"], ["Version Word", "Plateforme/3_Active_Directory_Hermes_Neptune.docx"]]},
+
+  pf_dhcp:{section:"formation", year:2, cat:"Services réseau", card:"Service DHCP Kratos",
+    summary:"Serveurs DHCP Kratos1 et Kratos2 autorisés dans l'annuaire, étendues Serveurs et Équipes, relais DHCP à travers le pare-feu.",
+    tags:["DHCP", "Étendues", "Relais DHCP"],
+    links:[["Voir la documentation", "Plateforme/4_Service_DHCP_Kratos.pdf"], ["Version Word", "Plateforme/4_Service_DHCP_Kratos.docx"]]},
+
+  pf_clients:{section:"formation", year:2, cat:"Administration système", card:"Postes clients et jonction au domaine",
+    summary:"Trois postes Windows 11 du réseau Équipes : bail DHCP, tests de connectivité et de résolution, jonction au domaine.",
+    tags:["Windows 11", "DHCP", "Jonction au domaine"],
+    links:[["Voir la documentation", "Plateforme/5_Postes_clients_PC1_PC2_PC3.pdf"], ["Version Word", "Plateforme/5_Postes_clients_PC1_PC2_PC3.docx"]]},
+
+  pf_profils:{section:"formation", year:2, cat:"Administration système", card:"Profils itinérants",
+    summary:"Partage des profils sur Ares et chemin de profil Active Directory : l'utilisateur retrouve son environnement sur n'importe quel poste.",
+    tags:["Profils itinérants", "Partage", "NTFS"],
+    links:[["Voir la documentation", "Plateforme/6_Profils_itinerants_Ares.pdf"], ["Version Word", "Plateforme/6_Profils_itinerants_Ares.docx"]]},
+
+  pf_zimbra:{section:"formation", year:2, cat:"Messagerie", card:"Messagerie Zimbra en DMZ",
+    summary:"Serveur Zimbra sur Ubuntu dans la DMZ : enregistrements DNS A, MX et PTR, règles de filtrage, webmail et test d'envoi entre deux comptes.",
+    tags:["Zimbra", "DMZ", "DNS MX", "Ubuntu"],
+    links:[["Voir la documentation", "Plateforme/7_Messagerie_Zimbra.pdf"], ["Version Word", "Plateforme/7_Messagerie_Zimbra.docx"]]},
+
+  linux:{section:"formation", year:1, cat:"Configuration & routage réseau Linux", card:"TP Linux : Topologie Routage",
     summary:"Routeur Linux (Debian 13) assurant le DHCP, le routage entre deux réseaux locaux et le NAT vers le WAN.",
     tags:["Debian", "Routage", "DHCP", "NAT"],
     links:[["Voir la documentation", "TP_Linux__Topologie_Routage%20(1).pdf"]]},
 
-  haproxy:{section:"formation", cat:"Haute disponibilité", card:"Redondance & Load Balancing",
+  haproxy:{section:"formation", year:1, cat:"Haute disponibilité", card:"Redondance & Load Balancing",
     summary:"HAProxy répartit le trafic entre deux serveurs web et Heartbeat bascule automatiquement une IP virtuelle en cas de panne.",
     tags:["HAProxy", "Heartbeat", "Apache2"],
     links:[["Voir la documentation", "Haproxy_projet%20(1).pdf"]]},
 
-  ad:{section:"formation", cat:"Administration système", card:"Active Directory, PowerShell et GPO",
+  ad:{section:"formation", year:1, cat:"Administration système", card:"Active Directory, PowerShell et GPO",
     summary:"Projet de synthèse Windows Server 2019 : contrôleur de domaine, audit, automatisation PowerShell et stratégies de groupe.",
     tags:["Windows Server 2019", "Active Directory", "PowerShell", "GPO"],
     links:[["Voir la documentation", "Projet_AD_Final%20(2).pdf"]]},
 
-  ocs:{section:"formation", cat:"Gestion de parc", card:"Administration OCS/GLPI",
+  ocs:{section:"formation", year:1, cat:"Gestion de parc", card:"Administration OCS/GLPI",
     summary:"Inventaire automatique avec OCS Inventory NG et gestion de parc avec GLPI sur un serveur Debian.",
     tags:["OCS Inventory NG", "GLPI", "MariaDB", "Apache2"],
     links:[["Voir la documentation", "ocs-glpi-documentation%20(1).pdf"]]},
 
-  annonce:{section:"formation", cat:"Développement web", card:"AnnonceExpress",
+  annonce:{section:"formation", year:1, cat:"Développement web", card:"AnnonceExpress",
     summary:"Plateforme de petites annonces en PHP et MySQL : dépôt, consultation, modification et suppression.",
     tags:["PHP", "MySQL", "CRUD"],
     links:[["Voir la documentation", "AnnonceExpress_presentation%20(1).pdf"]]},
 
-  ocsbc:{section:"pro", status:"En cours", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
+  ocsbc:{section:"pro", year:2, status:"En cours", cat:"Gestion de parc", card:"Inventaire du parc avec OCS Inventory NG",
     summary:"Mise en place d'OCS Inventory NG sur une machine virtuelle Debian pour inventorier le parc de l'entreprise.",
     tags:["OCS Inventory NG", "Debian", "MariaDB", "Apache2"],
     links:[]},
 
-  itsd:{section:"pro", cat:"Gestion des tickets", card:"Service Desk avec Power Apps (ITSD)",
+  itsd:{section:"pro", year:2, cat:"Gestion des tickets", card:"Service Desk avec Power Apps (ITSD)",
     summary:"Traitement des demandes et des incidents des utilisateurs dans l'application Power Apps ITSD : attribution, mise en attente et clôture des tickets.",
     tags:["Power Apps", "Service Desk", "Demandes", "Incidents"],
     links:[["Voir la documentation", "Documentation_Power_Apps_ITSD.pdf"]]}
@@ -658,7 +728,7 @@ function projectCard(id){
   return `<article class="card">
     <div class="thumb diag">${diagram(D[id])}</div>
     <div class="card-body">
-      <span class="cat">${esc(p.cat)}${p.status?`<span class="status">${esc(p.status)}</span>`:''}</span>
+      <span class="cat">${esc(p.cat)}${p.year?`<span class="year-pill">${p.year===1?'1re':'2e'} année</span>`:''}${p.status?`<span class="status">${esc(p.status)}</span>`:''}</span>
       <h3>${esc(p.card)}</h3>
       <p>${esc(p.summary)}</p>
       <div class="tags">${tagsHTML(p.tags)}</div>
@@ -689,7 +759,8 @@ function render(){
   $('ic-brief').innerHTML = ic('brief');
   ['ic-dl-cv','ic-dl-e5'].forEach(i=>$(i).innerHTML = ic('download'));
   ['ic-eye-cv','ic-eye-e5'].forEach(i=>$(i).innerHTML = ic('eye'));
-  ['formation','pro'].forEach(s=>$('cards-'+s).innerHTML = ORDER.filter(id=>PROJECTS[id].section===s).map(projectCard).join(''));
+  [1,2].forEach(y=>$('cards-formation-'+y).innerHTML = ORDER.filter(id=>PROJECTS[id].section==='formation' && PROJECTS[id].year===y).map(projectCard).join(''));
+  $('cards-pro').innerHTML = ORDER.filter(id=>PROJECTS[id].section==='pro').map(projectCard).join('');
   $('cards-e6').innerHTML = E6.map(c=>linkCard(c, `<div class="thumb diag">${diagram(D.ad)}</div>`)).join('');
   const vCards = list => list.map(c=>linkCard(c, `<div class="thumb">${ic(c.icon)}<span>${esc(c.thumb)}</span></div>`)).join('');
   $('cards-veille1').innerHTML = vCards(VEILLE_ALERTES); $('cards-veille2').innerHTML = vCards(VEILLE_REFERENTIELS);
