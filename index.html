@@ -170,6 +170,25 @@ form input:focus,form textarea:focus{outline:2px solid var(--primary);border-col
 .tool h3{margin:0 0 8px;font-size:1.125rem}
 .tool p{margin:0 0 12px;font-size:.9rem;color:var(--gray-600)}
 .tool a{color:var(--primary);font-weight:600;font-size:.875rem}
+/* Veille : méthode, fiches */
+.v-intro{color:var(--gray-600);margin:-16px 0 28px;max-width:760px}
+.steps{list-style:none;counter-reset:st;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps li{counter-increment:st;background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.steps li::before{content:counter(st);width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps li b{font-size:1.125rem}
+.steps li span{font-size:.9rem;color:var(--gray-600)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.fiches{display:flex;flex-direction:column;gap:20px;margin-bottom:80px}
+.fiche{display:grid;grid-template-columns:170px 1fr;gap:28px;background:#fff;border:1px solid var(--gray-200);border-left:4px solid var(--primary);border-radius:12px;padding:28px;box-shadow:0 4px 6px -1px rgba(0,0,0,.08)}
+.fiche .when{font-weight:700;color:var(--primary);font-size:1.125rem}
+.fiche .when small{display:block;margin-top:4px;font-weight:500;font-size:.8rem;color:var(--gray-600)}
+.fiche h3{margin:0 0 16px;font-size:1.25rem}
+.fiche h4{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--secondary)}
+.fiche p{margin:0 0 14px;font-size:.95rem;color:var(--gray-800)}
+.fiche .tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.fiche .src{color:var(--primary);font-weight:600;font-size:.9rem}
+@media(max-width:800px){.fiche{grid-template-columns:1fr;gap:12px}}
 .back{text-align:center;margin:0 0 64px}
 .back a{color:var(--primary);font-weight:600}
 
@@ -383,26 +402,31 @@ footer a{color:var(--primary);font-weight:600}
 <!-- VEILLE -->
 <main id="page-veille" class="page">
   <div class="container">
-    <div class="page-head"><h1>La Veille Technologique</h1></div>
-    <div class="grid-2" style="margin-bottom:24px">
-      <div class="panel">
-        <h3>Qu'est-ce qu'une veille technologique ?</h3>
-        <p>C'est l'ensemble des méthodes qui permettent de surveiller, collecter et analyser les informations techniques d'un domaine, afin de rester informé des évolutions et d'anticiper les changements.</p>
-      </div>
-      <div class="panel blue" style="border-left-color:var(--secondary)">
-        <h3 style="color:var(--secondary)">Ma méthode</h3>
-        <p>Une session d'environ 30 minutes par semaine : lecture des bulletins CERT-FR et des sites spécialisés, tri des alertes qui concernent Active Directory, puis fiche de synthèse datée avec la source et ce que j'en retiens pour mon alternance.</p>
-      </div>
+    <div class="page-head">
+      <h1>La Veille Technologique</h1>
+      <p>Ma veille porte sur <b>la sécurité d'Active Directory</b> : les failles découvertes, les correctifs à appliquer et les bonnes pratiques officielles. L'annuaire gère les comptes et les droits de toute l'entreprise, c'est donc le service que les attaquants visent en priorité, et celui sur lequel je travaille en formation et en alternance.</p>
     </div>
 
-    <div class="theme"><div class="k">Thème : la sécurité d'Active Directory</div><h2>Vulnérabilités et alertes</h2><p>L'annuaire Active Directory gère les comptes et les droits de toute l'entreprise : c'est le service que les attaquants visent en priorité. Je suis les failles publiées et les correctifs à appliquer, car je travaille sur un AD en projet de formation et en alternance.</p></div>
-    <div class="cards" id="cards-veille1" style="margin-bottom:24px"></div>
+    <h2 class="h2-left">Ma méthode</h2>
+    <ol class="steps">
+      <li><b>Collecter</b><span>Une session d'environ 30 minutes par semaine : je lis les avis du CERT-FR et les actualités d'IT-Connect.</span></li>
+      <li><b>Trier</b><span>Je ne garde que ce qui concerne Active Directory et Windows Server.</span></li>
+      <li><b>Analyser</b><span>Je regarde la gravité, les versions touchées, l'état du correctif et les conditions d'attaque.</span></li>
+      <li><b>Rédiger</b><span>J'écris une fiche datée avec la source et ce qu'il faut retenir.</span></li>
+    </ol>
 
-    <div class="theme"><div class="k">Thème : la sécurité d'Active Directory</div><h2>Référentiels et bonnes pratiques</h2><p>Les alertes disent ce qui est attaqué. Ces guides officiels disent comment configurer et administrer l'annuaire pour limiter les risques.</p></div>
+    <h2 class="h2-left">Mes sources de veille</h2>
+    <p class="v-intro">Toutes mes sources sont en français.</p>
+    <div class="tools" id="tools"></div>
+
+    <h2 class="h2-left">Mes fiches de veille</h2>
+    <p class="v-intro">Les failles Active Directory que j'ai suivies, de la plus récente à la plus ancienne.</p>
+    <div class="fiches" id="fiches"></div>
+
+    <h2 class="h2-left">Les guides officiels</h2>
+    <p class="v-intro">Les fiches de veille disent ce qui est attaqué. Ces guides disent comment configurer et administrer l'annuaire pour limiter les risques.</p>
     <div class="cards" id="cards-veille2"></div>
 
-    <h2 class="h2-left">Mes outils de veille</h2>
-    <div class="tools" id="tools"></div>
     <div class="back"><a href="#accueil">Retour à l'accueil</a></div>
   </div>
 </main>
@@ -668,34 +692,46 @@ const E6 = [
    links:[['Fiche réalisation','Fiche_Realisation_2_Younes_Fri.pdf'],['Documentation','Projet_AD_Final%20(2).pdf']]}
 ];
 
-const VEILLE_ALERTES = [
-  {icon:'shield', thumb:'Alerte', cat:'Mai 2026', title:"Netlogon : faille critique sur les contrôleurs de domaine (CVE-2026-41089)",
-   text:"Faille de score 9.8, corrigée au Patch Tuesday du 12 mai 2026 et exploitée activement. Elle touche tous les Windows Server qui servent de contrôleurs de domaine. À retenir : appliquer les correctifs mensuels sur tous les contrôleurs, dans la même fenêtre de maintenance.",
-   tags:['Netlogon','CVSS 9.8','Patch Tuesday'], links:[["Lire la source","https://connect.securonix.com/threat-research-intelligence-62/cve-2026-41089-windows-netlogon-cldap-stack-overflow-now-actively-exploited-351"]]},
-  {icon:'lock', thumb:'Alerte', cat:'Juillet 2026', title:"Certighost : usurper un contrôleur de domaine via AD CS (CVE-2026-54121)",
-   text:"Une faille des services de certificats AD CS permet à un simple utilisateur du domaine de se faire passer pour un contrôleur de domaine. Corrigée en juillet 2026, avec un code d'exploitation public. À retenir : vérifier si AD CS est installé et limiter ses modèles de certificats.",
-   tags:['AD CS','CVSS 8.8','Certificats'], links:[["Lire la source","https://thehackernews.com/2026/07/certighost-exploit-lets-low-privileged.html"]]},
-  {icon:'rss', thumb:'Alerte', cat:'Avril 2026', title:"Exécution de code à distance dans Active Directory (CVE-2026-33826)",
-   text:"Un attaquant déjà authentifié peut envoyer un appel RPC malveillant pour exécuter du code sur un serveur du domaine. Microsoft a publié le correctif le 14 avril 2026. À retenir : un compte standard compromis suffit, d'où l'intérêt de limiter les droits.",
-   tags:['RPC','CVSS 8.0','Droits'], links:[["Lire la source","https://cybersecuritynews.com/windows-active-directory-vulnerability/amp/"]]}
+const FICHES = [
+  {when:'Octobre 2026', pub:'Article du 14 octobre 2026', title:"Patch Tuesday d'octobre 2026 : exécution de code à distance dans Active Directory (CVE-2026-70229)",
+   what:"Le Patch Tuesday du 13 octobre 2026 a corrigé un nombre record de 1 407 failles. Parmi elles, une faille critique dans les services de domaine Active Directory permet d'exécuter du code à distance, sans authentification ni action de l'utilisateur, avec un simple paquet spécialement conçu. Microsoft précise que l'exploitation n'est pas fiable dans tous les environnements.",
+   keep:"Installer les mises à jour cumulatives d'octobre 2026 sur les contrôleurs de domaine, et vérifier dans le guide de mise à jour de Microsoft les versions de Windows Server touchées.",
+   tags:['Patch Tuesday','Active Directory','Exécution de code'],
+   src:'Lire l\'article sur IT-Connect', url:'https://www.it-connect.fr/patch-tuesday-octobre-2026-recapitulatif/'},
+  {when:'Août 2026', pub:'Article du 18 août 2026', title:"ResetNightmare : réinitialiser le mot de passe de n'importe quel compte AD (CVE-2026-27912)",
+   what:"Présentée par Semperis à la Black Hat USA 2026, cette faille Kerberos (score CVSS de 8,0) permet de réinitialiser le mot de passe de n'importe quel compte, y compris un administrateur du domaine, sans connaître l'ancien. L'attaquant doit déjà avoir un accès authentifié au domaine. Microsoft a corrigé la faille en avril 2026, et un code d'exploitation public existe.",
+   keep:"Installer au minimum les mises à jour de serveur d'avril 2026, idéalement celles d'août 2026, car un compte standard compromis suffit pour attaquer.",
+   tags:['Kerberos','CVSS 8,0','Mots de passe'],
+   src:'Lire l\'article sur IT-Connect', url:'https://www.it-connect.fr/resetnightmare-cve-2026-27912-kerberos-active-directory/'},
+  {when:'Juillet 2026', pub:'Article du 24 juillet 2026', title:"Certighost : usurper un contrôleur de domaine via AD CS (CVE-2026-54121)",
+   what:"Une faille des services de certificats AD CS (score CVSS de 8,8) permet à un utilisateur standard du domaine d'obtenir un certificat au nom d'un contrôleur de domaine, puis de récupérer le secret krbtgt. Elle demande une autorité de certification d'entreprise intégrée à l'AD. Microsoft l'a corrigée le 14 juillet 2026 et un code d'exploitation est publié sur GitHub.",
+   keep:"Déployer les mises à jour de juillet 2026 sur les serveurs AD CS, auditer l'infrastructure de certificats et limiter la valeur de ms-DS-MachineAccountQuota.",
+   tags:['AD CS','CVSS 8,8','Certificats'],
+   src:'Lire l\'article sur IT-Connect', url:'https://www.it-connect.fr/certighost-cve-2026-54121-ad-cs-controleur-de-domaine/'},
+  {when:'Juin 2026', pub:'Article du 2 juin 2026', title:"Netlogon : faille critique sur les contrôleurs de domaine (CVE-2026-41089)",
+   what:"Cette faille du service Netlogon (score CVSS de 9,8) permet d'exécuter du code à distance sans authentification. Elle touche toutes les versions de Windows Server de 2012 à 2025. Microsoft l'a corrigée le 12 mai 2026, puis le centre belge pour la cybersécurité a alerté le 29 mai qu'elle était exploitée.",
+   keep:"La seule protection est d'installer les mises à jour cumulatives de mai 2026 sur les serveurs concernés, sans attendre.",
+   tags:['Netlogon','CVSS 9,8','Patch Tuesday'],
+   src:'Lire l\'article sur IT-Connect', url:'https://www.it-connect.fr/windows-server-cve-2026-41089-cette-faille-critique-dans-netlogon-est-exploitee/'}
 ];
+
 const VEILLE_REFERENTIELS = [
   {icon:'book', thumb:'Guide ANSSI', cat:'Octobre 2023', title:"Administration sécurisée des SI reposant sur Active Directory",
-   text:"Guide de référence de l'ANSSI : organisation des comptes d'administration, cloisonnement des postes et des serveurs, protection des secrets. C'est la base pour justifier les choix de sécurité d'un AD.",
-   tags:['ANSSI','Administration','Comptes à privilèges'], links:[["Voir le guide","https://cyber.gouv.fr/publications/recommandations-pour-ladministration-securisee-des-si-reposant-sur-ad"]]},
-  {icon:'server', thumb:'Fiche ANSSI', cat:'Octobre 2025', title:"Windows Server : sécurisation initiale d'un serveur membre du domaine",
-   text:"Fiche courte de l'ANSSI sur les premières étapes à suivre avant et après l'installation d'un Windows Server (2016 et suivants) membre d'un domaine AD DS. Utile pour la préparation d'une VM serveur en TP.",
-   tags:['Windows Server','AD DS','Durcissement'], links:[["Voir la fiche","https://cyber.gouv.fr/sites/default/files/document/anssi_essentiels_serveur_Windows_membre_AD_DS_v1.0.pdf"]]},
+   text:"Guide de l'ANSSI : bonnes pratiques d'administration propres aux environnements AD et découpage du système d'information en zones de confiance. C'est la base pour justifier les choix de sécurité d'un annuaire.",
+   tags:['ANSSI','Administration','Zones de confiance'], links:[["Voir le guide","https://messervices.cyber.gouv.fr/guides/recommandations-pour-ladministration-securisee-des-si-reposant-sur-ad"]]},
+  {icon:'server', thumb:'Fiches ANSSI', cat:'Octobre 2025', title:"Mise en œuvre sécurisée d'un serveur Windows",
+   text:"Collection « Les Essentiels » de l'ANSSI : trois fiches courtes sur la sécurisation initiale d'un serveur Windows membre d'un domaine, d'un serveur autonome et d'un contrôleur de domaine.",
+   tags:['ANSSI','Windows Server','Durcissement'], links:[["Voir les fiches","https://messervices.cyber.gouv.fr/guides/mise-en-oeuvre-securisee-dun-serveur-windows"]]},
   {icon:'shield', thumb:'Microsoft', cat:'Documentation', title:"Meilleures pratiques pour la sécurisation d'Active Directory",
-   text:"Documentation officielle de Microsoft sur la protection de l'annuaire : comptes à privilèges, contrôleurs de domaine, surveillance. Elle complète les guides de l'ANSSI avec le point de vue de l'éditeur.",
-   tags:['Microsoft','Bonnes pratiques'], links:[["Lire la documentation","https://docs.microsoft.com/fr-fr/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"]]}
+   text:"Documentation officielle de Microsoft, en français : réduire la surface d'attaque, protéger les comptes à privilèges et les contrôleurs de domaine, surveiller l'annuaire. Elle complète les guides de l'ANSSI avec le point de vue de l'éditeur.",
+   tags:['Microsoft','Bonnes pratiques'], links:[["Lire la documentation","https://learn.microsoft.com/fr-fr/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"]]}
 ];
 
 const TOOLS = [
-  ['CF','CERT-FR',"Centre gouvernemental de veille et d'alerte : bulletins et avis de sécurité officiels.",'https://www.cert.ssi.gouv.fr/'],
-  ['IT','IT-Connect',"Site francophone d'administration système : tutoriels Windows, Linux, PowerShell, Active Directory.",'https://www.it-connect.fr/'],
+  ['CF','CERT-FR',"Centre gouvernemental de veille, d'alerte et de réponse aux attaques : avis et alertes de sécurité officiels.",'https://cert.cyber.gouv.fr/'],
+  ['IT','IT-Connect',"Site francophone d'administration système : actualités cybersécurité, tutoriels Windows, Linux, PowerShell et Active Directory.",'https://www.it-connect.fr/'],
   ['AN','ANSSI',"Guides et recommandations officiels pour sécuriser Active Directory et Windows Server.",'https://cyber.gouv.fr/'],
-  ['HN','The Hacker News',"Actualité internationale des failles et des attaques, avec les vulnérabilités Microsoft.",'https://thehackernews.com/']
+  ['MS','Microsoft Learn',"Documentation officielle de Microsoft en français : bonnes pratiques de sécurité pour Active Directory.",'https://learn.microsoft.com/fr-fr/']
 ];
 
 /* ---------- Rendu ---------- */
@@ -745,7 +781,14 @@ function render(){
   $('cards-pro').innerHTML = ORDER.filter(id=>PROJECTS[id].section==='pro').map(projectCard).join('');
   $('cards-e6').innerHTML = E6.map(c=>linkCard(c, `<div class="thumb diag">${diagram(D.ad)}</div>`)).join('');
   const vCards = list => list.map(c=>linkCard(c, `<div class="thumb">${ic(c.icon)}<span>${esc(c.thumb)}</span></div>`)).join('');
-  $('cards-veille1').innerHTML = vCards(VEILLE_ALERTES); $('cards-veille2').innerHTML = vCards(VEILLE_REFERENTIELS);
+  $('cards-veille2').innerHTML = vCards(VEILLE_REFERENTIELS);
+  $('fiches').innerHTML = FICHES.map(f=>`<article class="fiche">
+    <div class="when">${esc(f.when)}<small>${esc(f.pub)}</small></div>
+    <div><h3>${esc(f.title)}</h3>
+      <h4>Ce qui s'est passé</h4><p>${esc(f.what)}</p>
+      <h4>Ce que j'en retiens</h4><p>${esc(f.keep)}</p>
+      <div class="tags">${tagsHTML(f.tags)}</div>
+      <a class="src" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)} (en français) →</a></div></article>`).join('');
   $('tools').innerHTML = TOOLS.map(([b,n,d,u])=>`<div class="tool"><div class="badge-t">${b}</div><h3>${n}</h3><p>${d}</p><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}</a></div>`).join('');
 
   const row = (icon,color,label,val,href)=>`<div class="c-item"><div class="c-ico" style="background:${color}">${ic(icon)}</div><div><p class="l">${label}</p><p class="v">${val?(href?`<a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(val)}</a>`:esc(val)):'<span class="ph">à compléter</span>'}</p></div></div>`;
